@@ -282,6 +282,10 @@ export async function buildFundingChain(
 
     chain.push(funder);
     seen.add(funder);
+
+    // Stop the chain here if we've reached a known exchange — no need to go further
+    if (isExchangeAddress(funder)) break;
+
     current = funder;
 
     // Small delay to respect rate limits at each hop
