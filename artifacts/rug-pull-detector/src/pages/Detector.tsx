@@ -350,7 +350,7 @@ export default function Detector() {
               <div>
                 <p className="font-semibold text-foreground mb-1">How the detection works</p>
                 <p className="text-muted-foreground">For each current holder wallet, the tool traces up to 4 levels of SOL funding (holder → funder → funder of funder → …). If the same address appears in multiple holders' chains, they are flagged as a cluster.</p>
-                <p className="text-muted-foreground mt-1">Known centralized exchange addresses (Binance, Coinbase, OKX, MEXC, Kraken, Bybit, etc.) are automatically excluded from cluster detection — being funded by an exchange is normal and not a sign of manipulation.</p>
+                <p className="text-muted-foreground mt-1">Known centralized exchange addresses (Binance, Coinbase, OKX, MEXC, Kraken, Bybit, etc.) are automatically excluded from cluster detection.</p>
               </div>
             </div>
           )}
