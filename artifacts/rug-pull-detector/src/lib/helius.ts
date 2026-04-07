@@ -6,9 +6,18 @@ export interface AccountKey {
   writable: boolean;
 }
 
+export interface TokenBalance {
+  accountIndex: number;
+  mint: string;
+  owner: string;
+  uiTokenAmount: { uiAmount: number | null };
+}
+
 export interface TransactionMeta {
   preBalances: number[];
   postBalances: number[];
+  preTokenBalances?: TokenBalance[];
+  postTokenBalances?: TokenBalance[];
 }
 
 export interface TransactionDetail {
@@ -181,6 +190,11 @@ async function getOldestSignature(
 
 /**
  * Find the wallet that funded `wallet` for the very first time (oldest tx).
+ *
+ * Case 1 — SOL transfer: wallet received SOL (delta > 0) → funder is accountKeys[0].
+ * Case 2 — Token activation: wallet received 0 SOL but appears as the owner of a
+ *   token account whose balance increased → the fee payer (accountKeys[0]) is the
+ *   entity that activated the wallet and is considered the funder.
  */
 export async function findFirstFunder(
   apiKey: string,
@@ -198,18 +212,42 @@ export async function findFirstFunder(
     const postBalances = meta.postBalances || [];
     const accountKeys = tx.transaction?.message?.accountKeys || [];
 
-    for (let i = 0; i < accountKeys.length; i++) {
-      const acc = accountKeys[i];
-      const addr = typeof acc === "object" ? acc.pubkey : String(acc);
+    const getAddr = (acc: AccountKey | string): string =>
+      typeof acc === "object" ? acc.pubkey : String(acc);
 
+    const feePayer = accountKeys.length > 0 ? getAddr(accountKeys[0]) : null;
+
+    // ── Case 1: wallet received SOL directly ────────────────────────────────
+    for (let i = 0; i < accountKeys.length; i++) {
+      const addr = getAddr(accountKeys[i]);
       if (addr === wallet && i < preBalances.length) {
         const delta = postBalances[i] - preBalances[i];
-        if (delta > 0 && accountKeys.length > 0) {
-          const sender = accountKeys[0];
-          const senderAddr =
-            typeof sender === "object" ? sender.pubkey : String(sender);
-          if (senderAddr !== wallet) return senderAddr;
+        if (delta > 0 && feePayer && feePayer !== wallet) {
+          return feePayer;
         }
+      }
+    }
+
+    // ── Case 2: wallet activated via token transfer ──────────────────────────
+    // Check if the wallet is the owner of a token account that received tokens
+    // for the first time in this transaction (preBalance null/0 → postBalance > 0).
+    const preTokenBalances: TokenBalance[] = meta.preTokenBalances ?? [];
+    const postTokenBalances: TokenBalance[] = meta.postTokenBalances ?? [];
+
+    for (const post of postTokenBalances) {
+      if (post.owner !== wallet) continue;
+      const postAmount = post.uiTokenAmount?.uiAmount ?? 0;
+      if (postAmount <= 0) continue;
+
+      // Find the matching pre-balance entry (same accountIndex)
+      const pre = preTokenBalances.find(
+        (p) => p.accountIndex === post.accountIndex
+      );
+      const preAmount = pre?.uiTokenAmount?.uiAmount ?? 0;
+
+      // Balance increased → wallet received tokens for the first time
+      if (postAmount > preAmount && feePayer && feePayer !== wallet) {
+        return feePayer;
       }
     }
   } catch {
