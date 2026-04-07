@@ -4,6 +4,16 @@
 
 pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
 
+## Artifacts
+
+### Solana Rug Pull Detector (`artifacts/rug-pull-detector`)
+- **Type**: React + Vite, frontend-only (no backend)
+- **Preview path**: `/`
+- **Purpose**: Analyzes Solana token buyer wallets via Helius API to detect clusters funded by the same "mother" wallet — a sign of coordinated rug pull manipulation
+- **Key files**:
+  - `src/lib/helius.ts` — All Helius API calls (token transactions, wallet funders, cluster detection)
+  - `src/pages/Detector.tsx` — Main UI with form, progress bar, metrics, clusters, and table
+
 ## Stack
 
 - **Monorepo tool**: pnpm workspaces
