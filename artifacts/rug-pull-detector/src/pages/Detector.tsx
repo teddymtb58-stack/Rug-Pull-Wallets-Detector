@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef } from "react";
 import { analyseToken, AnalysisCancelledError, AnalysisResult } from "@/lib/helius";
-import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Download, Loader2, Search, ShieldAlert, ArrowRight, Square } from "lucide-react";
+import { getExchangeName } from "@/lib/exchanges";
+import { AlertTriangle, CheckCircle2, ChevronDown, ChevronUp, Download, Loader2, Search, ShieldAlert, ArrowRight, Square, Building2 } from "lucide-react";
 import { SiSolana } from "react-icons/si";
 
 function SolscanLink({ addr, className = "" }: { addr: string; className?: string }) {
@@ -14,6 +15,22 @@ function SolscanLink({ addr, className = "" }: { addr: string; className?: strin
     >
       {addr}
     </a>
+  );
+}
+
+/** Renders an address with an optional exchange badge prefix if it's a known CEX */
+function AddressWithLabel({ addr, className = "" }: { addr: string; className?: string }) {
+  const exchangeName = getExchangeName(addr);
+  return (
+    <span className="inline-flex flex-wrap items-center gap-1">
+      {exchangeName && (
+        <span className="inline-flex items-center gap-0.5 rounded-full bg-violet-500/15 border border-violet-500/30 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-violet-400 whitespace-nowrap">
+          <Building2 size={9} />
+          {exchangeName}
+        </span>
+      )}
+      <SolscanLink addr={addr} className={className} />
+    </span>
   );
 }
 
@@ -61,7 +78,7 @@ function ClusterRow({ sharedAddr, wallets, totalBuyers, chainMap, holderAmounts,
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-col gap-0.5">
           <span className="text-xs text-muted-foreground">Shared Address</span>
-          <code className="font-mono text-xs text-blue-400 break-all"><SolscanLink addr={sharedAddr} /></code>
+          <code className="font-mono text-xs text-blue-400 break-all"><AddressWithLabel addr={sharedAddr} /></code>
         </div>
         <div className="flex items-center gap-3">
           <span className={`font-mono text-sm font-bold ${isDanger ? "text-red-400" : isWarning ? "text-yellow-400" : "text-blue-400"}`}>
@@ -86,7 +103,7 @@ function ClusterRow({ sharedAddr, wallets, totalBuyers, chainMap, holderAmounts,
               <div key={wallet} className="rounded-lg bg-[hsl(var(--muted))] px-3 py-2">
                 <div className="flex flex-wrap items-center gap-1 font-mono text-[11px]">
                   {/* Buyer */}
-                  <span className="text-foreground font-bold break-all"><SolscanLink addr={wallet} /></span>
+                  <span className="text-foreground font-bold break-all"><AddressWithLabel addr={wallet} /></span>
                   {holdingPct(wallet) && (
                     <span className="ml-1 rounded-full bg-blue-500/15 border border-blue-500/30 px-1.5 py-0.5 text-[10px] font-mono text-blue-400 whitespace-nowrap">
                       {holdingPct(wallet)}
@@ -97,7 +114,7 @@ function ClusterRow({ sharedAddr, wallets, totalBuyers, chainMap, holderAmounts,
                     <span key={addr} className="flex items-center gap-1">
                       <ArrowRight size={10} className="text-muted-foreground" />
                       <span className={`break-all ${addr === sharedAddr ? "text-yellow-400 font-bold" : "text-muted-foreground"}`}>
-                        Funder {i + 1}: <SolscanLink addr={addr} />
+                        Funder {i + 1}: <AddressWithLabel addr={addr} />
                       </span>
                     </span>
                   ))}
@@ -467,7 +484,7 @@ export default function Detector() {
                             data-testid={`table-row-${idx}`}
                             className="border-b border-[hsl(var(--border))] last:border-0 bg-[hsl(var(--card))] hover:bg-[hsl(var(--accent))] transition-colors"
                           >
-                            <td className="px-4 py-2.5 font-mono text-[11px] text-foreground break-all"><SolscanLink addr={wallet} /></td>
+                            <td className="px-4 py-2.5 font-mono text-[11px] text-foreground break-all"><AddressWithLabel addr={wallet} /></td>
                             <td className="px-4 py-2.5">
                               {chain.length === 0 ? (
                                 <span className="text-muted-foreground font-mono text-[11px]">Not identified</span>
@@ -481,7 +498,7 @@ export default function Detector() {
                                           sharedAddrs.has(addr) ? "text-yellow-400 font-bold" : "text-muted-foreground"
                                         }`}
                                       >
-                                        Funder {i + 1}: <SolscanLink addr={addr} />
+                                        Funder {i + 1}: <AddressWithLabel addr={addr} />
                                       </span>
                                     </span>
                                   ))}

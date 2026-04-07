@@ -1,3 +1,4 @@
+import { isExchangeAddress } from "./exchanges";
 
 export interface AccountKey {
   pubkey: string;
@@ -357,12 +358,16 @@ export async function analyseToken(
 
   // ── Cluster: for each group of buyers, keep only the deepest shared address ──
   // address → { buyers who have it, cumulative depth index }
+  // Known exchange addresses are excluded — they fund thousands of unrelated
+  // wallets and must never be treated as suspicious cluster mothers.
   const addressToBuyers: Record<string, string[]> = {};
   const addressCumDepth: Record<string, number> = {};
 
   for (const [buyer, chain] of Object.entries(chainMap)) {
     for (let lvl = 0; lvl < chain.length; lvl++) {
       const addr = chain[lvl];
+      // Skip known exchange addresses — not suspicious
+      if (isExchangeAddress(addr)) continue;
       if (!addressToBuyers[addr]) {
         addressToBuyers[addr] = [];
         addressCumDepth[addr] = 0;
