@@ -131,8 +131,8 @@ function ClusterRow({ sharedAddr, wallets, totalBuyers, chainMap, holderAmounts,
 export default function Detector() {
   const [apiKey, setApiKey] = useState("");
   const [tokenMint, setTokenMint] = useState("");
-  const [maxWallets, setMaxWallets] = useState(30);
-  const [maxWalletsInput, setMaxWalletsInput] = useState("30");
+  const [maxWallets, setMaxWallets] = useState(1000);
+  const [maxWalletsInput, setMaxWalletsInput] = useState("1000");
   const [progress, setProgress] = useState(0);
   const [progressMsg, setProgressMsg] = useState("");
   const [loading, setLoading] = useState(false);
@@ -293,12 +293,12 @@ export default function Detector() {
                 value={maxWalletsInput}
                 onChange={(e) => setMaxWalletsInput(e.target.value)}
                 onBlur={(e) => {
-                  const n = Math.max(5, Math.min(300, Number(e.target.value) || 30));
+                  const n = Math.max(5, Math.min(1000, Number(e.target.value) || 1000));
                   setMaxWallets(n);
                   setMaxWalletsInput(String(n));
                 }}
                 min={5}
-                max={300}
+                max={1000}
                 step={5}
                 className="rounded-lg border border-[hsl(var(--input))] bg-[hsl(var(--muted))] px-3 py-2 text-sm font-mono placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-blue-500/50 transition"
               />
@@ -350,6 +350,7 @@ export default function Detector() {
               <div>
                 <p className="font-semibold text-foreground mb-1">How the detection works</p>
                 <p className="text-muted-foreground">For each current holder wallet, the tool traces up to 4 levels of SOL funding (holder → funder → funder of funder → …). If the same address appears in multiple holders' chains, they are flagged as a cluster.</p>
+                <p className="text-muted-foreground mt-1">The funder search looks through the first 2,000 signatures of each wallet's history. If the wallet's initial funding transaction is beyond that limit, it will be marked as "Not identified".</p>
                 <p className="text-muted-foreground mt-1">Known centralized exchange addresses (Binance, Coinbase, OKX, MEXC, Kraken, Bybit, etc.) are automatically excluded from cluster detection.</p>
               </div>
             </div>
