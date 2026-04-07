@@ -21,7 +21,7 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
   { name: "Binance", address: "HVh6wHNBAsG3pq1Bj5oCzRjoWKVogEDHwUHkRz3ekFgt" },
   { name: "Binance", address: "GJRs4FwHtemZ5ZE9x3FNvJ8TMwitKTh21yxdRPqn7as9" },
   { name: "Binance", address: "AC5RDfQFmDS1deWZos921JfqscXdByf8BKHs5ACWjtW2" },
-  { name: "Binance", address: "5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD" },
+  { name: "OKX", address: "5VCwKtCXgCJ6kit5FybXjvriW3xELsFDhYrPSqtJNmcD" },
   { name: "Binance", address: "7DvHqHiK3CSSzWSP5TRoFYVgxHsz9yoMD7xnDv4VaAkE" },
   { name: "Binance", address: "GK2zqSssXLA2rwVZk347RYhh25pr5jgfo7jGYAjH37dQ" },
 
