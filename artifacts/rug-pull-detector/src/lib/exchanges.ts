@@ -83,6 +83,7 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
 
   // ── Robinhood ─────────────────────────────────────────────────────────────
   { name: "Robinhood", address: "2sR5CbHBDqBDKMDT2SzNqZkJm5K6FfFf6UZC8LjGN8Qm" },
+  { name: "Robinhood", address: "EMXJqHznGSnSzeMyigBGQNEFw4EeaNDbj1UwaFTpp3sg" },
 
   // ── Phantom / Solana Foundation system programs ───────────────────────────
   { name: "Solana System Program", address: "11111111111111111111111111111111" },
