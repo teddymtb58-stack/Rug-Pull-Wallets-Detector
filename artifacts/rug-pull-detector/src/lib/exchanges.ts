@@ -32,6 +32,9 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
   { name: "Coinbase", address: "pqx3fvvh6b1utj4r5jdxgp7jmvkgt8klmhzfnkje5w" },
   { name: "Coinbase", address: "2AQdpHJ2JpcEgPiATUXjQxA8QmafFegfQwSLWSprPicm" },
   { name: "Coinbase", address: "Hdo8gFJMnMEBVMCzaAoHYsWMoYkgqWjCPMFhZHMRGqkR" },
+  { name: "Coinbase", address: "4NyK1AdJBNbgaJ9EsKz3J4rfeHsuYdjkTPg3JaNdLeFw" },
+  { name: "Coinbase", address: "FpwQQhQQoEaVu3WU2qZMfF1hx48YyfwsLoRgXG83E99Q" },
+  { name: "Coinbase", address: "D89hHJT5Aqyx1trP6EnGY9jJUB3whgnq3aUvvCqedvzf" },
 
   // ── OKX ──────────────────────────────────────────────────────────────────
   { name: "OKX", address: "5VnmFCkTF5Ge2vvBRFdkTfkbZ8RMepGMgJ8sGCBBWLpS" },
@@ -45,6 +48,7 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
   { name: "MEXC", address: "9YnMfbq4LQ9T97MTuHjGVQ2B3vWGxNPDK6WC7qg9oQwE" },
   { name: "MEXC", address: "MEXCbVjcSX8RtjHkPwXzMXLAGBrErDc1BK97hntGAFF" },
   { name: "MEXC", address: "7iyGCCe3xtCxJyh2TP1g26MXxEFV6Wy5NBXFikNSJNqs" },
+  { name: "MEXC", address: "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ" },
 
   // ── Kraken ────────────────────────────────────────────────────────────────
   { name: "Kraken", address: "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5" },
@@ -84,6 +88,9 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
   // ── Robinhood ─────────────────────────────────────────────────────────────
   { name: "Robinhood", address: "2sR5CbHBDqBDKMDT2SzNqZkJm5K6FfFf6UZC8LjGN8Qm" },
   { name: "Robinhood", address: "EMXJqHznGSnSzeMyigBGQNEFw4EeaNDbj1UwaFTpp3sg" },
+
+  // ── Unidentified Exchange ─────────────────────────────────────────────────
+  { name: "Unidentified Exchange", address: "CSEncqtqbmNRjve42sNnbs5cCSmrjUNsAEwc17XY2RCs" },
 
   // ── Phantom / Solana Foundation system programs ───────────────────────────
   { name: "Solana System Program", address: "11111111111111111111111111111111" },
