@@ -386,6 +386,40 @@ export async function analyseToken(
     await Promise.all(batch.map(processWallet));
   }
 
+  // ── Retry pass: re-attempt wallets with no funder found ───────────────
+  // A second attempt with a longer initial delay helps recover from transient
+  // rate-limit errors that may have caused false "Not identified" results.
+  if (!cancelled) {
+    const unidentified = Object.keys(chainMap).filter((w) => chainMap[w].length === 0);
+    if (unidentified.length > 0) {
+      onProgress(88, `Retrying ${unidentified.length} unidentified wallet(s)…`);
+      // Wait before the retry batch to let the API recover
+      await new Promise((r) => setTimeout(r, 800));
+      let retryDone = 0;
+      for (let i = 0; i < unidentified.length; i += CONCURRENCY) {
+        if (signal?.aborted) { cancelled = true; break; }
+        const batch = unidentified.slice(i, i + CONCURRENCY);
+        await Promise.all(
+          batch.map(async (w) => {
+            try {
+              const chain = await buildFundingChain(apiKey, w, 4);
+              if (chain.length > 0) chainMap[w] = chain;
+            } catch { /* keep empty */ }
+            retryDone++;
+            onProgress(
+              88 + Math.floor((retryDone / unidentified.length) * 2),
+              `Retry: ${retryDone}/${unidentified.length} wallets…`
+            );
+          })
+        );
+        // Small pause between retry batches
+        if (i + CONCURRENCY < unidentified.length) {
+          await new Promise((r) => setTimeout(r, 300));
+        }
+      }
+    }
+  }
+
   result.chainMap = chainMap;
   result.totalBuyers = Object.keys(chainMap).length;
   result.buyers = Object.keys(chainMap);
