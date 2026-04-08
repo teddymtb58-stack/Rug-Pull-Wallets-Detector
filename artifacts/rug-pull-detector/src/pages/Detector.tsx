@@ -293,7 +293,7 @@ export default function Detector() {
                 value={maxWalletsInput}
                 onChange={(e) => setMaxWalletsInput(e.target.value)}
                 onBlur={(e) => {
-                  const n = Math.max(5, Math.min(1000, Number(e.target.value) || 1000));
+                  const n = Math.max(5, Math.min(1000, Number(e.target.value) || 30));
                   setMaxWallets(n);
                   setMaxWalletsInput(String(n));
                 }}
