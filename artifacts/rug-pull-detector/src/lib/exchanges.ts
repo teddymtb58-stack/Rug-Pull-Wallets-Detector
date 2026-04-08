@@ -51,7 +51,6 @@ export const EXCHANGE_ADDRESSES: ExchangeInfo[] = [
   { name: "MEXC", address: "ASTyfSima4LLAdDgoFGkgqoKowG1LZFDr9fAQrg7iaJZ" },
 
   // ── Kraken ────────────────────────────────────────────────────────────────
-  { name: "Kraken", address: "FWznbcNXWQuHTawe9RxvQ2LdCENssh12dsznf4RiouN5" },
   { name: "Kraken", address: "1GDtF77xGGTvHqJCrEqHwkC8JQq6VeJzYiH4fHpSBNb" },
   { name: "Kraken", address: "G2YxRa6wt1qePMwfJzdXZG62ej4qaTC7YURzuh2Lwd3t" },
   { name: "Kraken", address: "REKTBzbpKmifEZ6RA3KLq8SJWB6Cw3KdPYCj5RbdAc" },
