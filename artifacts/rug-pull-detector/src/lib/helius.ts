@@ -274,6 +274,11 @@ export async function buildFundingChain(
     let funder: string | null = null;
     try {
       funder = await findFirstFunder(apiKey, current);
+      // If null (possible rate-limit / transient error), retry once after a pause
+      if (funder === null) {
+        await new Promise((r) => setTimeout(r, 600));
+        funder = await findFirstFunder(apiKey, current);
+      }
     } catch {
       break;
     }
