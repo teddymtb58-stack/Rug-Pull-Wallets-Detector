@@ -465,7 +465,7 @@ export async function analyseToken(
     const sorted = [...buyers].sort();
     const key = sorted.join("|");
     const avgDepth = addressCumDepth[addr] / buyers.length;
-    if (!buyerKeyBest[key] || avgDepth > buyerKeyBest[key].avgDepth) {
+    if (!buyerKeyBest[key] || avgDepth < buyerKeyBest[key].avgDepth) {
       buyerKeyBest[key] = { addr, buyers: sorted, avgDepth };
     }
   }
