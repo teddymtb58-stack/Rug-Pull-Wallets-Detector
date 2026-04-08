@@ -131,8 +131,8 @@ function ClusterRow({ sharedAddr, wallets, totalBuyers, chainMap, holderAmounts,
 export default function Detector() {
   const [apiKey, setApiKey] = useState("");
   const [tokenMint, setTokenMint] = useState("");
-  const [maxWallets, setMaxWallets] = useState(1000);
-  const [maxWalletsInput, setMaxWalletsInput] = useState("1000");
+  const [maxWallets, setMaxWallets] = useState(30);
+  const [maxWalletsInput, setMaxWalletsInput] = useState("30");
   const [progress, setProgress] = useState(0);
   const [progressMsg, setProgressMsg] = useState("");
   const [loading, setLoading] = useState(false);
