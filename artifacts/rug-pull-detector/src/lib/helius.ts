@@ -264,7 +264,7 @@ export async function findFirstFunder(
 export async function buildFundingChain(
   apiKey: string,
   wallet: string,
-  maxDepth = 5
+  maxDepth = 3
 ): Promise<string[]> {
   const chain: string[] = [];
   const seen = new Set<string>([wallet]);
@@ -375,7 +375,7 @@ export async function analyseToken(
   const processWallet = async (wallet: string): Promise<void> => {
     if (signal?.aborted) { cancelled = true; return; }
     try {
-      const chain = await buildFundingChain(apiKey, wallet, 4);
+      const chain = await buildFundingChain(apiKey, wallet, 3);
       chainMap[wallet] = chain;
     } catch {
       chainMap[wallet] = [];
@@ -407,7 +407,7 @@ export async function analyseToken(
         await Promise.all(
           batch.map(async (w) => {
             try {
-              const chain = await buildFundingChain(apiKey, w, 4);
+              const chain = await buildFundingChain(apiKey, w, 3);
               if (chain.length > 0) chainMap[w] = chain;
             } catch { /* keep empty */ }
             retryDone++;
